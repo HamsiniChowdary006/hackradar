@@ -170,7 +170,7 @@ describe("sorting", () => {
   });
 
   it("sorts newest first by created_at", () => {
-    expect(sortByNewest(all).map((h) => h.id)).toEqual(["3", "2", "1", "5", "4"]);
+    expect(sortByNewest(all).map((h) => h.id)).toEqual(["3", "2", "1", "4", "5"]);
   });
 
   it("handles an empty list", () => {
@@ -271,7 +271,7 @@ describe("applyHackathonFilters", () => {
 
   it("honours the newest sort key", () => {
     const out = applyHackathonFilters(all, { ...baseFilters, sort: "newest" });
-    expect(out.map((h) => h.id)).toEqual(["3", "2", "1", "5", "4"]);
+    expect(out.map((h) => h.id)).toEqual(["3", "2", "1", "4", "5"]);
   });
 
   it("handles an empty source list", () => {

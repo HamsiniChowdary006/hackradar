@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { hackathonsQuery, type Hackathon } from "@/lib/hackathons";
+import { applyHackathonFilters } from "@/lib/hackathon-filters";
 import { HackathonCard } from "./hackathon-card";
 import { FilterBar, defaultFilters, type Filters } from "./filter-bar";
 import { HackathonDetailModal } from "./hackathon-detail-modal";

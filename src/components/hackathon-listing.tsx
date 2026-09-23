@@ -19,39 +19,8 @@ export function HackathonListing({
   const [selected, setSelected] = useState<Hackathon | null>(null);
 
   const filtered = useMemo(() => {
-    let list = data;
-    if (filterFn) list = list.filter(filterFn);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      list = list.filter(
-        (h) =>
-          h.title.toLowerCase().includes(q) ||
-          (h.description ?? "").toLowerCase().includes(q) ||
-          (h.tags ?? []).some((t) => t.toLowerCase().includes(q)) ||
-          (h.city ?? "").toLowerCase().includes(q) ||
-          (h.country ?? "").toLowerCase().includes(q),
-      );
-    }
-    if (filters.skill !== "All") list = list.filter((h) => h.skill_level === filters.skill);
-    if (filters.mode !== "All") list = list.filter((h) => h.mode === filters.mode);
-    if (filters.location.trim()) {
-      const q = filters.location.toLowerCase();
-      list = list.filter(
-        (h) =>
-          (h.city ?? "").toLowerCase().includes(q) ||
-          (h.country ?? "").toLowerCase().includes(q),
-      );
-    }
-    if (filters.platforms.length)
-      list = list.filter((h) => filters.platforms.includes(h.source_platform));
-    if (filters.sort === "deadline") {
-      list = [...list].sort((a, b) =>
-        (a.registration_deadline ?? "9999").localeCompare(b.registration_deadline ?? "9999"),
-      );
-    } else {
-      list = [...list].sort((a, b) => b.created_at.localeCompare(a.created_at));
-    }
-    return list;
+    const base = filterFn ? data.filter(filterFn) : data;
+    return applyHackathonFilters(base, filters, search);
   }, [data, filters, search, filterFn]);
 
   return (

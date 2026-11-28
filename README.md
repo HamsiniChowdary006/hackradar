@@ -1,5 +1,5 @@
 # HackRadar
-
+2486NF
 > A unified discovery platform for hackathons and tech events.
 
 **HackRadar** aggregates hackathons from multiple popular platforms — **Devpost, Unstop, HackerEarth, Devfolio, MLH, Eventbrite, and Hack2Skill** — into a single, clean, filterable feed. It helps developers, students, and hackathon enthusiasts discover upcoming events, save favorites, manage preferences, and never miss a registration deadline.
